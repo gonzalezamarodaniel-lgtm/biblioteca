@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Biblioteca</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E📚%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+    <h1>📚 Biblioteca</h1>
+    <nav aria-label="Secciones">
+        <button class="tab-btn active" data-tab="libros">Libros</button>
+        <button class="tab-btn" data-tab="autores">Autores</button>
+        <button class="tab-btn" data-tab="categorias">Categorías</button>
+    </nav>
+</header>
+
+<main>
+    <div id="loading" class="loading" hidden>Cargando…</div>
+    <div id="mensaje" class="mensaje" role="status" aria-live="polite" hidden></div>
+
+    <!-- ===================== LIBROS ===================== -->
+    <section id="tab-libros" class="tab active">
+        <h2>Libros</h2>
+        <form id="form-libro" class="card form" novalidate>
+            <input type="hidden" name="id">
+            <label>Título
+                <input type="text" name="titulo" maxlength="200" required>
+            </label>
+            <label>ISBN
+                <input type="text" name="isbn" maxlength="20" placeholder="978-84-376-0494-7" required>
+            </label>
+            <label>Año
+                <input type="number" name="anio" min="1000" required>
+            </label>
+            <label>Autor
+                <select name="autorId" required></select>
+            </label>
+            <fieldset>
+                <legend>Categorías</legend>
+                <div id="libro-categorias" class="checks"></div>
+            </fieldset>
+            <div class="actions">
+                <button type="submit" class="btn primary">Guardar</button>
+                <button type="button" class="btn cancel" hidden>Cancelar edición</button>
+            </div>
+        </form>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                <tr><th>Título</th><th>Autor</th><th>Año</th><th>ISBN</th><th>Categorías</th><th></th></tr>
+                </thead>
+                <tbody id="tabla-libros"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ===================== AUTORES ===================== -->
+    <section id="tab-autores" class="tab">
+        <h2>Autores</h2>
+        <form id="form-autor" class="card form" novalidate>
+            <input type="hidden" name="id">
+            <label>Nombre
+                <input type="text" name="nombre" maxlength="100" required>
+            </label>
+            <label>Nacionalidad
+                <input type="text" name="nacionalidad" maxlength="60">
+            </label>
+            <div class="actions">
+                <button type="submit" class="btn primary">Guardar</button>
+                <button type="button" class="btn cancel" hidden>Cancelar edición</button>
+            </div>
+        </form>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Nombre</th><th>Nacionalidad</th><th></th></tr></thead>
+                <tbody id="tabla-autores"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- ===================== CATEGORÍAS ===================== -->
+    <section id="tab-categorias" class="tab">
+        <h2>Categorías</h2>
+        <form id="form-categoria" class="card form" novalidate>
+            <input type="hidden" name="id">
+            <label>Nombre
+                <input type="text" name="nombre" maxlength="60" required>
+            </label>
+            <div class="actions">
+                <button type="submit" class="btn primary">Guardar</button>
+                <button type="button" class="btn cancel" hidden>Cancelar edición</button>
+            </div>
+        </form>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Nombre</th><th></th></tr></thead>
+                <tbody id="tabla-categorias"></tbody>
+            </table>
+        </div>
+    </section>
+</main>
+
+<footer>Proyecto Acceso a Datos · Servlets + JDBC + MySQL + Docker Compose</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>

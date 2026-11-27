@@ -1,0 +1,14 @@
+# Maven
+target/
+
+# Credenciales locales
+.env
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# SO
+.DS_Store
+Thumbs.db
